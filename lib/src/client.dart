@@ -291,6 +291,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
   Future<Response<dynamic>> putObject(
     List<int> fileData,
     String fileKey, {
+    String? mimeType,
     CancelToken? cancelToken,
     PutRequestOption? option,
   }) async {
@@ -304,7 +305,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
     final Callback? callback = option?.callback;
 
     final Map<String, dynamic> internalHeaders = {
-      'content-type': contentType(fileKey),
+      'content-type': mimeType ?? contentType(fileKey),
       'content-length': multipartFile.length,
       'x-oss-forbid-overwrite': option.forbidOverride,
       'x-oss-object-acl': option.acl,
@@ -338,6 +339,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
   Future<Response<dynamic>> appendObject(
     List<int> fileData,
     String fileKey, {
+    String? mimeType,
     CancelToken? cancelToken,
     PutRequestOption? option,
     int? position,
@@ -351,7 +353,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
     );
 
     final Map<String, dynamic> internalHeaders = {
-      'content-type': contentType(fileKey),
+      'content-type': mimeType ?? contentType(fileKey),
       'content-length': multipartFile.length,
       'x-oss-object-acl': option.acl,
       'x-oss-storage-class': option.storage,
@@ -383,6 +385,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
   @override
   Future<Response<dynamic>> putObjectFile(
     String filepath, {
+    String? mimeType,
     PutRequestOption? option,
     CancelToken? cancelToken,
     String? fileKey,
@@ -399,7 +402,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
     final Callback? callback = option?.callback;
 
     final Map<String, dynamic> internalHeaders = {
-      'content-type': contentType(filepath.split('/').last),
+      'content-type': mimeType ?? contentType(filepath.split('/').last),
       'content-length': multipartFile.length,
       'x-oss-forbid-overwrite': option.forbidOverride,
       'x-oss-object-acl': option.acl,
@@ -440,6 +443,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
       return putObjectFile(
         fileEntity.filepath,
         fileKey: fileEntity.filename,
+        mimeType: fileEntity.mimeType,
         cancelToken: cancelToken,
         option: fileEntity.option,
       );
@@ -459,6 +463,7 @@ class Client with AuthMixin, HttpMixin implements ClientApi {
       return putObject(
         file.bytes,
         file.filename,
+        mimeType: file.mimeType,
         cancelToken: cancelToken,
         option: file.option,
       );

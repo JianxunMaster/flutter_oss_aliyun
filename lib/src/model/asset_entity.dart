@@ -4,11 +4,13 @@ class AssetEntity {
   const AssetEntity({
     required this.filename,
     required this.bytes,
+    this.mimeType,
     this.option,
   });
 
   final List<int> bytes;
   final String filename;
+  final String? mimeType;
   final PutRequestOption? option;
 }
 
@@ -16,10 +18,12 @@ class AssetFileEntity {
   const AssetFileEntity({
     required this.filepath,
     this.filename,
+    this.mimeType,
     this.option,
   });
 
   final String filepath;
   final String? filename;
+  final String? mimeType;
   final PutRequestOption? option;
 }
